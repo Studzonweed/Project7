@@ -22,20 +22,21 @@
 # ۱. وارد کردن کتابخانه‌های موردنیاز
 # ------------------------------------------------------------
 
-import os
 import math
 import tkinter as tk
 from tkinter import messagebox
 import xml.etree.ElementTree as ET
-
+from pathlib import Path
 
 # ------------------------------------------------------------
 # ۲. تنظیمات اولیه برنامه
 # ------------------------------------------------------------
+# مسیر پوشه اصلی پروژه
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 
+# مسیر فایل اطلاعات داروخانه‌ها
 PHARMACY_FILE_PATH = (
-    r"D:\Tehran_university\Term 1\Dr.Zare\class-assignment"
-    r"\DGIS_Project_8\output\pharmacies_points.kml"
+    PROJECT_DIR / "output" / "pharmacies_points.kml"
 )
 
 EARTH_RADIUS = 6371000
@@ -44,7 +45,6 @@ KML_NAMESPACE = {
     "kml": "http://www.opengis.net/kml/2.2"
 }
 
-
 # ------------------------------------------------------------
 # ۳. بررسی وجود فایل اطلاعات داروخانه‌ها
 # ------------------------------------------------------------
@@ -52,11 +52,10 @@ KML_NAMESPACE = {
 def check_pharmacy_file():
     """بررسی وجود فایل KML در مسیر تعیین‌شده."""
 
-    if not os.path.isfile(PHARMACY_FILE_PATH):
+    if not PHARMACY_FILE_PATH.is_file():
         raise FileNotFoundError(
-            "فایل اطلاعات داروخانه‌ها پیدا نشد."
+            f"فایل اطلاعات داروخانه‌ها پیدا نشد: {PHARMACY_FILE_PATH}"
         )
-
 
 # ------------------------------------------------------------
 # ۴. خواندن اطلاعات داروخانه‌ها از فایل KML
