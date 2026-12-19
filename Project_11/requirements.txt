@@ -1,0 +1,2 @@
+PySimpleSOAP==1.16.2
+geographiclib==2.1
